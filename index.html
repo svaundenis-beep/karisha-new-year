@@ -10,7 +10,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #060408;
+      background: #07060a;
       overflow: hidden;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       color: #fff;
@@ -24,7 +24,7 @@
     }
     #title {
       position: fixed;
-      top: 6%;
+      top: 7%;
       left: 0;
       right: 0;
       text-align: center;
@@ -33,48 +33,40 @@
       padding: 0 16px;
     }
     #title h1 {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 30px;
-      font-weight: 800;
-      color: #fff;
-      text-shadow: 0 0 18px rgba(255, 60, 120, 0.8), 0 0 35px rgba(255, 30, 90, 0.45);
-      letter-spacing: 0.5px;
-      margin-bottom: 5px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ff6b9d;
+      text-shadow: 0 0 18px rgba(255, 107, 157, 0.8), 0 0 36px rgba(255, 50, 120, 0.4);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
     }
     #title p {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 15px;
-      font-weight: 500;
-      color: #ffe0eb;
-      opacity: 0.9;
-      text-shadow: 0 0 10px rgba(255, 90, 140, 0.5);
+      font-size: 13px;
+      color: #ffd1e1;
+      opacity: 0.85;
+      text-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
     }
     #code-box {
       position: fixed;
-      left: 6%;
-      right: 6%;
-      bottom: 4.5%;
-      background: rgba(14, 15, 22, 0.88);
-      border: 1px solid rgba(255, 90, 140, 0.22);
-      border-radius: 16px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 40, 110, 0.12);
+      left: 4%;
+      right: 4%;
+      bottom: 4%;
+      background: rgba(17, 18, 25, 0.88);
+      border: 1px solid #2c2f42;
+      border-radius: 14px;
+      box-shadow: 0 0 28px rgba(255, 8, 125, 0.18);
       overflow: hidden;
       z-index: 10;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
     }
     .bar {
-      height: 30px;
-      background: rgba(22, 23, 33, 0.95);
+      height: 28px;
+      background: rgba(26, 27, 38, 0.95);
       display: flex;
       align-items: center;
-      padding: 0 14px;
-      position: relative;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    .dots {
-      display: flex;
+      padding: 0 12px;
       gap: 7px;
+      border-bottom: 1px solid #25283a;
     }
     .dot {
       width: 10px;
@@ -85,26 +77,23 @@
     .dot.y { background: #ffbd2e; }
     .dot.g { background: #27c93f; }
     .filename {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
+      margin-left: 8px;
       font-size: 11px;
-      color: #9298b0;
-      letter-spacing: 0.3px;
+      color: #8b90a7;
     }
     pre {
       margin: 0;
-      padding: 12px 14px 14px;
+      padding: 10px 14px;
       font-size: 11px;
       line-height: 1.5;
-      color: #e2e4ee;
+      color: #e6e8f2;
       overflow-x: auto;
       white-space: pre-wrap;
     }
-    .kw { color: #ff79c6; font-weight: 600; }
-    .fn { color: #7ce8ff; }
-    .pm { color: #ffd88c; }
-    .cm { color: #6c7596; }
+    .kw { color: #ff79c6; }
+    .fn { color: #8be9fd; }
+    .str { color: #f1fa8c; }
+    .cm { color: #6272a4; }
   </style>
 </head>
 <body>
@@ -113,24 +102,21 @@
 
   <div id="title">
     <h1>Для Каріші ❤️</h1>
-    <p>З Новим роком! ✨🎄</p>
+    <p>З Новим роком ✨</p>
   </div>
 
   <div id="code-box">
     <div class="bar">
-      <div class="dots">
-        <div class="dot r"></div>
-        <div class="dot y"></div>
-        <div class="dot g"></div>
-      </div>
-      <span class="filename">karisha_new_year.py</span>
+      <div class="dot r"></div>
+      <div class="dot y"></div>
+      <div class="dot g"></div>
+      <span class="filename">happy_new_year.js</span>
     </div>
-    <pre><span class="kw">def</span> <span class="fn">bloom</span>(<span class="pm">layer</span>, <span class="pm">time</span>):
-    petal = <span class="fn">rotate</span>(phi, bloom)
-    <span class="fn">render</span>(screen, t)</pre>
+    <pre id="code-text"></pre>
   </div>
 
   <script>
+    // Розгортаємо Mini App на весь екран у Telegram
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
       window.Telegram.WebApp.expand();
@@ -139,170 +125,100 @@
     const canvas = document.getElementById('c');
     const ctx = canvas.getContext('2d');
 
-    let W, H, dpr;
+    let W, H;
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
-      H = window.innerHeight;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
     }
     window.addEventListener('resize', resize);
     resize();
 
-    const roseChars = 'KARISHA*♥+@#';
+    // Текст, який буде "друкуватися" у віконці знизу
+    const lines = [
+      '<span class="cm">// Маленьке диво спеціально для тебе</span>',
+      '<span class="kw">const</span> wish = <span class="fn">createGift</span>({',
+      '  for: <span class="str">"Каріша ❤️"</span>,',
+      '  event: <span class="str">"Новий рік"</span>,',
+      '  mood: <span class="str">"безмежно теплий"</span>',
+      '});',
+      '<span class="fn">bloomFlower</span>(wish); <span class="cm">// 🌹</span>'
+    ];
+    document.getElementById('code-text').innerHTML = lines.join('\n');
 
-    // Сніжинки
-    const flakes = Array.from({ length: 45 }, (_, i) => ({
+    // Сніжинки / іскри на фоні
+    const snow = Array.from({ length: 55 }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,
-      size: i < 8 ? Math.random() * 6 + 9 : Math.random() * 2 + 0.8,
-      speed: Math.random() * 0.4 + 0.15,
-      drift: Math.random() * Math.PI * 2,
-      isSnowChar: i < 8,
-      alpha: Math.random() * 0.5 + 0.2
+      r: Math.random() * 1.8 + 0.5,
+      s: Math.random() * 0.6 + 0.25,
+      a: Math.random() * 0.6 + 0.2
     }));
 
-    // Генеруємо по-справжньому вертикальну об'ємну троянду
-    const points = [];
-    const petalLayers = 22;
-
-    for (let l = 0; l < petalLayers; l++) {
-      const u = l / (petalLayers - 1); // 0 (центр/бутон) до 1 (зовнішні пелюстки)
-      
-      // Кількість точок на шар збільшується до країв
-      const count = Math.floor(25 + u * 120);
-      const petals = 5 + (l % 2);
-      
-      for (let i = 0; i < count; i++) {
-        const theta = (i / count) * Math.PI * 2 + l * 0.45;
-        
-        // Хвиляста форма пелюсток
-        const wave = Math.sin(theta * petals);
-        const curl = 0.5 + 0.5 * wave;
-        
-        // Математика 3D-чаші троянди (радіус та вертикальна висота):
-        // Радіус розширюється вгору
-        const r = 0.12 + Math.pow(u, 1.2) * 0.85 * (0.75 + 0.25 * curl);
-        
-        // Справжня 3D висота Y: нижня чаша плавно переходить у високі пелюстки
-        // u = 0 — серцевина трохи втоплена; u = 1 — краї розкриваються вгору
-        const yBase = -0.55 * (1 - u) + 0.45 * Math.pow(u, 1.4);
-        const yCurve = -0.32 * Math.pow(u, 1.1) * Math.cos(theta * petals);
-        const y = yBase + yCurve - 0.1; // підйом по вертикалі
-
-        const x = Math.cos(theta) * r;
-        const z = Math.sin(theta) * r;
-
-        // Колір: від світло-золотавого центру до насиченого малинового на краях
-        const hue = 328 + (1 - u) * 35;
-        const sat = 95;
-        const light = 38 + (1 - u) * 42 + (wave + 1) * 8;
-
-        points.push({
-          x, y, z,
-          u,
-          hue, sat, light,
-          ch: roseChars[(i + l * 2) % roseChars.length]
-        });
-      }
-    }
-
+    // Символи для ASCII-квітки
+    const chars = '.:;+*oO#&@';
     let t = 0;
 
     function draw() {
-      ctx.fillStyle = '#060408';
+      ctx.fillStyle = 'rgba(7, 6, 10, 0.28)';
       ctx.fillRect(0, 0, W, H);
 
+      // Малюємо легкий сніг
+      for (const p of snow) {
+        p.y += p.s;
+        p.x += Math.sin(t * 0.5 + p.y * 0.01) * 0.3;
+        if (p.y > H) { p.y = -5; p.x = Math.random() * W; }
+        ctx.fillStyle = `rgba(255, 220, 235, ${p.a})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Центр квітки трохи вище середини екрана
       const cx = W / 2;
-      const cy = H * 0.43; // Центр троянди трохи вище середини
-      const scale = Math.min(W, H) * 0.38;
+      const cy = H * 0.43;
+      const scale = Math.min(W, H) * 0.28;
+      const bloom = 0.55 + 0.45 * Math.sin(t * 0.45); // плавне розквітання
 
-      // М'яке сяйво в центрі
-      const glow = ctx.createRadialGradient(cx, cy, scale * 0.05, cx, cy, scale * 0.9);
-      glow.addColorStop(0, 'rgba(255, 65, 120, 0.24)');
-      glow.addColorStop(0.4, 'rgba(210, 25, 80, 0.1)');
-      glow.addColorStop(1, 'rgba(6, 4, 8, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, W, H);
-
-      // Сніжинки
-      for (const f of flakes) {
-        f.y += f.speed;
-        f.x += Math.sin(t * 0.5 + f.drift) * 0.3;
-        if (f.y > H + 20) { f.y = -20; f.x = Math.random() * W; }
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        if (f.isSnowChar) {
-          ctx.font = `${f.size}px system-ui, sans-serif`;
-          ctx.fillStyle = `rgba(215, 230, 255, ${f.alpha * 0.65})`;
-          ctx.fillText('❄', f.x, f.y);
-        } else {
-          ctx.fillStyle = `rgba(255, 190, 215, ${f.alpha * 0.5})`;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // Плавне обертання та коливання
-      const rotY = t * 0.25;
-      const rotX = 0.25 + Math.sin(t * 0.3) * 0.04; // Невеликий природний нахил
-      const bloom = 0.95 + Math.sin(t * 0.6) * 0.05;
-
-      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
-
-      // Проєкція 3D-точок
-      const projected = [];
-      for (const p of points) {
-        const px = p.x * bloom;
-        const py = p.y * bloom;
-        const pz = p.z * bloom;
-
-        // Поворот по Y (навколо осі)
-        const x1 = px * cosY - pz * sinY;
-        const z1 = px * sinY + pz * cosY;
-
-        // Поворот по X (нахил)
-        const y2 = py * cosX - z1 * sinX;
-        const z2 = py * sinX + z1 * cosX;
-
-        // Перспектива
-        const d = 2.4;
-        const perspective = d / (d + z2);
-        
-        // Розраховуємо екранні координати (пропорційна висота):
-        const sx = cx + x1 * scale * perspective;
-        const sy = cy - y2 * scale * perspective; // мінус, щоб Y йшов вгору
-
-        projected.push({
-          sx, sy, z: z2,
-          scale: perspective,
-          u: p.u,
-          hue: p.hue, sat: p.sat, light: p.light,
-          ch: p.ch
-        });
-      }
-
-      // Сортуємо від дальніх точок до ближніх (Z-buffer)
-      projected.sort((a, b) => b.z - a.z);
-
+      ctx.font = 'bold 11px monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      for (const pt of projected) {
-        const size = Math.max(6.5, Math.min(13, 9.8 * pt.scale));
-        ctx.font = `bold ${size}px ui-monospace, monospace`;
+      const layers = 5;
+      const pointsPerLayer = 95;
 
-        // Плавний градієнт прозорості від глибини
-        const depthAlpha = Math.max(0.3, Math.min(1, (1.5 - pt.z) * 0.65));
-        ctx.fillStyle = `hsla(${pt.hue}, ${pt.sat}%, ${pt.light}%, ${depthAlpha})`;
-        ctx.fillText(pt.ch, pt.sx, pt.sy);
+      for (let l = 1; l <= layers; l++) {
+        const layerRatio = l / layers;
+        const petals = 5 + (l % 2);
+        for (let i = 0; i < pointsPerLayer; i++) {
+          const angle = (i / pointsPerLayer) * Math.PI * 2 + t * 0.25 * (l % 2 ? 1 : -0.7);
+          const wave = Math.cos(petals * angle);
+          const r = scale * layerRatio * (0.45 + 0.55 * Math.abs(wave) * bloom);
+
+          // Легкий 3D-нахил
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * r * 0.62 - layerRatio * 18;
+
+          const charIndex = Math.floor(((wave + 1) / 2) * (chars.length - 1));
+          const ch = chars[Math.max(0, Math.min(chars.length - 1, charIndex))];
+
+          const hue = 330 + layerRatio * 25 + Math.sin(t + i * 0.05) * 10;
+          const light = 50 + layerRatio * 25;
+          ctx.fillStyle = `hsla(${hue}, 95%, ${light}%, ${0.65 + layerRatio * 0.35})`;
+          ctx.fillText(ch, x, y);
+        }
       }
 
-      t += 0.022;
+      // Сяючий центр квітки
+      const glow = ctx.createRadialGradient(cx, cy - 10, 2, cx, cy - 10, scale * 0.22);
+      glow.addColorStop(0, 'rgba(255, 240, 180, 0.95)');
+      glow.addColorStop(0.5, 'rgba(255, 107, 157, 0.45)');
+      glow.addColorStop(1, 'rgba(255, 107, 157, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 10, scale * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+
+      t += 0.025;
       requestAnimationFrame(draw);
     }
 
