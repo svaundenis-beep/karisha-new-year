@@ -24,7 +24,7 @@
     }
     #title {
       position: fixed;
-      top: 7%;
+      top: 6%;
       left: 0;
       right: 0;
       text-align: center;
@@ -33,52 +33,52 @@
       padding: 0 16px;
     }
     #title h1 {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      font-size: 32px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 30px;
       font-weight: 800;
       color: #fff;
-      text-shadow: 0 0 22px rgba(255, 80, 130, 0.75), 0 0 40px rgba(255, 40, 100, 0.45);
+      text-shadow: 0 0 18px rgba(255, 60, 120, 0.8), 0 0 35px rgba(255, 30, 90, 0.45);
       letter-spacing: 0.5px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     #title p {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      font-size: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 15px;
       font-weight: 500;
-      color: #ffe3ec;
-      opacity: 0.92;
-      text-shadow: 0 0 12px rgba(255, 100, 150, 0.5);
+      color: #ffe0eb;
+      opacity: 0.9;
+      text-shadow: 0 0 10px rgba(255, 90, 140, 0.5);
     }
     #code-box {
       position: fixed;
-      left: 5%;
-      right: 5%;
+      left: 6%;
+      right: 6%;
       bottom: 4.5%;
-      background: rgba(16, 17, 24, 0.9);
-      border: 1px solid rgba(255, 120, 160, 0.28);
+      background: rgba(14, 15, 22, 0.88);
+      border: 1px solid rgba(255, 90, 140, 0.22);
       border-radius: 16px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), 0 0 25px rgba(255, 50, 120, 0.14);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 40, 110, 0.12);
       overflow: hidden;
       z-index: 10;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
     .bar {
-      height: 32px;
-      background: rgba(25, 26, 36, 0.95);
+      height: 30px;
+      background: rgba(22, 23, 33, 0.95);
       display: flex;
       align-items: center;
       padding: 0 14px;
       position: relative;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
     .dots {
       display: flex;
       gap: 7px;
     }
     .dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
     }
     .dot.r { background: #ff5f56; }
@@ -88,16 +88,16 @@
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 12px;
-      color: #a0a6bd;
+      font-size: 11px;
+      color: #9298b0;
       letter-spacing: 0.3px;
     }
     pre {
       margin: 0;
-      padding: 14px 16px 16px;
-      font-size: 13px;
-      line-height: 1.55;
-      color: #e6e8f2;
+      padding: 12px 14px 14px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #e2e4ee;
       overflow-x: auto;
       white-space: pre-wrap;
     }
@@ -131,7 +131,6 @@
   </div>
 
   <script>
-    // Повноекранний режим у Telegram Mini App
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
       window.Telegram.WebApp.expand();
@@ -152,47 +151,60 @@
     window.addEventListener('resize', resize);
     resize();
 
-    // Символи, з яких формується троянда (із літерами імені KARISHA)
-    const roseChars = 'KARISHA*+#@';
+    const roseChars = 'KARISHA*♥+@#';
 
-    // Сніжинки та рожевий пилок на фоні
-    const flakes = Array.from({ length: 42 }, (_, i) => ({
+    // Сніжинки
+    const flakes = Array.from({ length: 45 }, (_, i) => ({
       x: Math.random() * W,
       y: Math.random() * H,
-      size: i < 8 ? Math.random() * 6 + 10 : Math.random() * 2.2 + 0.8,
-      speed: Math.random() * 0.45 + 0.2,
+      size: i < 8 ? Math.random() * 6 + 9 : Math.random() * 2 + 0.8,
+      speed: Math.random() * 0.4 + 0.15,
       drift: Math.random() * Math.PI * 2,
       isSnowChar: i < 8,
-      alpha: Math.random() * 0.55 + 0.25
+      alpha: Math.random() * 0.5 + 0.2
     }));
 
-    // Попередньо генеруємо точки об'ємної 3D-троянди (спіральні пелюстки)
+    // Генеруємо по-справжньому вертикальну об'ємну троянду
     const points = [];
-    const totalLayers = 14;
-    for (let l = 0; l < totalLayers; l++) {
-      const layerFrac = l / (totalLayers - 1); // 0 = центр, 1 = зовнішні пелюстки
-      const ptsInLayer = Math.floor(38 + layerFrac * 85);
-      const petalCount = 5;
-      const baseRadius = 0.08 + Math.pow(layerFrac, 1.08) * 0.92;
-      const phaseOffset = l * 0.65;
+    const petalLayers = 22;
 
-      for (let i = 0; i < ptsInLayer; i++) {
-        const theta = (i / ptsInLayer) * Math.PI * 2 + phaseOffset;
-        // Хвиля форми пелюстки
-        const wave = Math.sin(theta * petalCount + layerFrac * 2.2);
-        const curl = 0.8 + 0.24 * Math.pow((wave + 1) / 2, 1.3);
-        const r = baseRadius * curl;
+    for (let l = 0; l < petalLayers; l++) {
+      const u = l / (petalLayers - 1); // 0 (центр/бутон) до 1 (зовнішні пелюстки)
+      
+      // Кількість точок на шар збільшується до країв
+      const count = Math.floor(25 + u * 120);
+      const petals = 5 + (l % 2);
+      
+      for (let i = 0; i < count; i++) {
+        const theta = (i / count) * Math.PI * 2 + l * 0.45;
+        
+        // Хвиляста форма пелюсток
+        const wave = Math.sin(theta * petals);
+        const curl = 0.5 + 0.5 * wave;
+        
+        // Математика 3D-чаші троянди (радіус та вертикальна висота):
+        // Радіус розширюється вгору
+        const r = 0.12 + Math.pow(u, 1.2) * 0.85 * (0.75 + 0.25 * curl);
+        
+        // Справжня 3D висота Y: нижня чаша плавно переходить у високі пелюстки
+        // u = 0 — серцевина трохи втоплена; u = 1 — краї розкриваються вгору
+        const yBase = -0.55 * (1 - u) + 0.45 * Math.pow(u, 1.4);
+        const yCurve = -0.32 * Math.pow(u, 1.1) * Math.cos(theta * petals);
+        const y = yBase + yCurve - 0.1; // підйом по вертикалі
 
-        // 3D-координати чаші квітки
         const x = Math.cos(theta) * r;
         const z = Math.sin(theta) * r;
-        const y = -Math.pow(layerFrac, 1.35) * 0.55 + (1 - layerFrac) * 0.28 + wave * 0.06 * layerFrac;
+
+        // Колір: від світло-золотавого центру до насиченого малинового на краях
+        const hue = 328 + (1 - u) * 35;
+        const sat = 95;
+        const light = 38 + (1 - u) * 42 + (wave + 1) * 8;
 
         points.push({
           x, y, z,
-          layerFrac,
-          ch: roseChars[(i + l * 3) % roseChars.length],
-          bright: 0.4 + 0.6 * ((wave + 1) / 2)
+          u,
+          hue, sat, light,
+          ch: roseChars[(i + l * 2) % roseChars.length]
         });
       }
     }
@@ -200,96 +212,93 @@
     let t = 0;
 
     function draw() {
-      // М'який темний фон із легким рожевим ореолом за трояндою
       ctx.fillStyle = '#060408';
       ctx.fillRect(0, 0, W, H);
 
       const cx = W / 2;
-      const cy = H * 0.46;
-      const scale = Math.min(W, H) * 0.36;
+      const cy = H * 0.43; // Центр троянди трохи вище середини
+      const scale = Math.min(W, H) * 0.38;
 
-      // Сяючий ореол позаду троянди
-      const bgGlow = ctx.createRadialGradient(cx, cy, scale * 0.05, cx, cy, scale * 1.15);
-      bgGlow.addColorStop(0, 'rgba(255, 80, 120, 0.26)');
-      bgGlow.addColorStop(0.45, 'rgba(180, 20, 70, 0.12)');
-      bgGlow.addColorStop(1, 'rgba(6, 4, 8, 0)');
-      ctx.fillStyle = bgGlow;
+      // М'яке сяйво в центрі
+      const glow = ctx.createRadialGradient(cx, cy, scale * 0.05, cx, cy, scale * 0.9);
+      glow.addColorStop(0, 'rgba(255, 65, 120, 0.24)');
+      glow.addColorStop(0.4, 'rgba(210, 25, 80, 0.1)');
+      glow.addColorStop(1, 'rgba(6, 4, 8, 0)');
+      ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
 
-      // Сніжинки на фоні
+      // Сніжинки
       for (const f of flakes) {
         f.y += f.speed;
-        f.x += Math.sin(t * 0.6 + f.drift) * 0.35;
-        if (f.y > H + 20) {
-          f.y = -20;
-          f.x = Math.random() * W;
-        }
+        f.x += Math.sin(t * 0.5 + f.drift) * 0.3;
+        if (f.y > H + 20) { f.y = -20; f.x = Math.random() * W; }
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         if (f.isSnowChar) {
           ctx.font = `${f.size}px system-ui, sans-serif`;
-          ctx.fillStyle = `rgba(210, 225, 255, ${f.alpha * 0.7})`;
+          ctx.fillStyle = `rgba(215, 230, 255, ${f.alpha * 0.65})`;
           ctx.fillText('❄', f.x, f.y);
         } else {
-          ctx.fillStyle = `rgba(255, 190, 215, ${f.alpha * 0.55})`;
+          ctx.fillStyle = `rgba(255, 190, 215, ${f.alpha * 0.5})`;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // Плавне обертання та дихання квітки
-      const rotY = t * 0.32;
-      const rotX = 0.62 + Math.sin(t * 0.4) * 0.08; // легкий нахил вперед
-      const bloom = 0.94 + Math.sin(t * 0.8) * 0.06;
+      // Плавне обертання та коливання
+      const rotY = t * 0.25;
+      const rotX = 0.25 + Math.sin(t * 0.3) * 0.04; // Невеликий природний нахил
+      const bloom = 0.95 + Math.sin(t * 0.6) * 0.05;
 
       const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
       const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
 
-      // Проєктуємо всі точки в 2D і сортуємо за глибиною
+      // Проєкція 3D-точок
       const projected = [];
       for (const p of points) {
         const px = p.x * bloom;
-        const py = p.y;
+        const py = p.y * bloom;
         const pz = p.z * bloom;
 
-        // Обертання навколо Y
+        // Поворот по Y (навколо осі)
         const x1 = px * cosY - pz * sinY;
         const z1 = px * sinY + pz * cosY;
 
-        // Обертання навколо X
+        // Поворот по X (нахил)
         const y2 = py * cosX - z1 * sinX;
         const z2 = py * sinX + z1 * cosX;
 
-        const perspective = 2.6 / (2.6 + z2);
+        // Перспектива
+        const d = 2.4;
+        const perspective = d / (d + z2);
+        
+        // Розраховуємо екранні координати (пропорційна висота):
         const sx = cx + x1 * scale * perspective;
-        const sy = cy + y2 * scale * perspective;
+        const sy = cy - y2 * scale * perspective; // мінус, щоб Y йшов вгору
 
         projected.push({
           sx, sy, z: z2,
           scale: perspective,
-          layerFrac: p.layerFrac,
-          ch: p.ch,
-          bright: p.bright
+          u: p.u,
+          hue: p.hue, sat: p.sat, light: p.light,
+          ch: p.ch
         });
       }
 
+      // Сортуємо від дальніх точок до ближніх (Z-buffer)
       projected.sort((a, b) => b.z - a.z);
 
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
       for (const pt of projected) {
-        const fontSize = Math.max(7, Math.min(13, 10.5 * pt.scale));
-        ctx.font = `bold ${fontSize}px ui-monospace, monospace`;
+        const size = Math.max(6.5, Math.min(13, 9.8 * pt.scale));
+        ctx.font = `bold ${size}px ui-monospace, monospace`;
 
-        // Внутрішні пелюстки — золотисто-рожеві, зовнішні — насичено-малинові
-        const depthAlpha = Math.max(0.28, Math.min(1, (1.4 - pt.z) * 0.58));
-        const hue = 335 + (1 - pt.layerFrac) * 32 + Math.sin(t + pt.layerFrac * 4) * 6;
-        const sat = 95;
-        const light = 42 + (1 - pt.layerFrac) * 36 + pt.bright * 14;
-
-        ctx.fillStyle = `hsla(${hue}, ${sat}%, ${light}%, ${depthAlpha})`;
+        // Плавний градієнт прозорості від глибини
+        const depthAlpha = Math.max(0.3, Math.min(1, (1.5 - pt.z) * 0.65));
+        ctx.fillStyle = `hsla(${pt.hue}, ${pt.sat}%, ${pt.light}%, ${depthAlpha})`;
         ctx.fillText(pt.ch, pt.sx, pt.sy);
       }
 
